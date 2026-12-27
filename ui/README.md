@@ -36,6 +36,23 @@ function App() {
 }
 ```
 
+### Embedding the stylesheet
+
+`styles.css` is built with Tailwind 4, and all of its rules sit in cascade layers. Check these points when you embed it:
+
+- **Host resets:** CSS outside any layer beats this stylesheet, so a host's button or border reset would override the components. Import host resets in a layer declared before these:
+
+  ```css
+  @layer properties, host-reset, theme, base, components, utilities;
+  @import './host-reset.css' layer(host-reset);
+  @import '@datum-cloud/incidents-ui/styles.css';
+  ```
+
+- **Class names:** the prefix is now `incidents:x`, not `incidents-x`. Update any selector or `className` that uses the old form.
+- **Size overrides:** when two prefixed size classes meet on one element, the order in the stylesheet decides which applies, and that order changed. Add `!` to the class that must apply, as in `incidents:h-8!`.
+- **Dark palette:** the stylesheet now includes the dark colours, so components inside an element with the `dark` class turn dark.
+- **Browsers:** Safari 16.4, Chrome 111 and Firefox 128 are the oldest supported versions.
+
 ### Standalone Development
 
 ```bash

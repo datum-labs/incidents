@@ -73,7 +73,7 @@ export function TimelineEntry({ event, className }: TimelineEntryProps) {
               components={{
                 // Style markdown elements to match the design
                 p: ({ children }) => (
-                  <p className="incidents:mb-2 incidents-last:incidents-mb-0">{children}</p>
+                  <p className="incidents:mb-2">{children}</p>
                 ),
                 a: ({ children, href }) => (
                   <a
