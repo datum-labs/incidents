@@ -47,16 +47,16 @@ function App() {
         baseUrl: '/apis/incidents.operations.miloapis.com/v1alpha1',
       }}
     >
-      <div className="incidents-min-h-screen incidents-bg-background incidents-text-foreground incidents-flex incidents-flex-col">
+      <div className="incidents:min-h-screen incidents:bg-background incidents:text-foreground incidents:flex incidents:flex-col">
         {/* Header */}
-        <header className="incidents-border-b incidents-bg-card">
-          <div className="incidents-container incidents-mx-auto incidents-px-4 incidents-py-3">
-            <div className="incidents-flex incidents-items-center incidents-justify-between">
-              <div className="incidents-flex incidents-items-center incidents-gap-4">
-                <MiloLogo className="incidents-h-6 incidents-w-auto" />
-                <div className="incidents-h-6 incidents-w-px incidents-bg-border" />
+        <header className="incidents:border-b incidents:bg-card">
+          <div className="incidents:container incidents:mx-auto incidents:px-4 incidents:py-3">
+            <div className="incidents:flex incidents:items-center incidents:justify-between">
+              <div className="incidents:flex incidents:items-center incidents:gap-4">
+                <MiloLogo className="incidents:h-6 incidents:w-auto" />
+                <div className="incidents:h-6 incidents:w-px incidents:bg-border" />
                 <div>
-                  <h1 className="incidents-text-lg incidents-font-semibold">Incidents</h1>
+                  <h1 className="incidents:text-lg incidents:font-semibold">Incidents</h1>
                 </div>
               </div>
               <CreateIncidentDialog
@@ -67,7 +67,7 @@ function App() {
         </header>
 
         {/* Main content */}
-        <main className="incidents-container incidents-mx-auto incidents-px-4 incidents-py-6 incidents-flex-1">
+        <main className="incidents:container incidents:mx-auto incidents:px-4 incidents:py-6 incidents:flex-1">
           {selectedIncident ? (
             /* Incident detail view */
             <IncidentDetail
@@ -77,7 +77,7 @@ function App() {
             />
           ) : (
             /* Dashboard view */
-            <Tabs defaultValue="incidents" className="incidents-space-y-4">
+            <Tabs defaultValue="incidents" className="incidents:[&>*+*]:mt-4">
               <TabsList>
                 <TabsTrigger value="incidents">Incidents</TabsTrigger>
                 <TabsTrigger value="severities">Severities</TabsTrigger>
@@ -100,9 +100,9 @@ function App() {
         </main>
 
         {/* Footer */}
-        <footer className="incidents-border-t incidents-bg-card">
-          <div className="incidents-container incidents-mx-auto incidents-px-4 incidents-py-4">
-            <div className="incidents-flex incidents-items-center incidents-justify-between incidents-text-sm incidents-text-muted-foreground">
+        <footer className="incidents:border-t incidents:bg-card">
+          <div className="incidents:container incidents:mx-auto incidents:px-4 incidents:py-4">
+            <div className="incidents:flex incidents:items-center incidents:justify-between incidents:text-sm incidents:text-muted-foreground">
               <p>Milo Incident Management</p>
               <p>&copy; {new Date().getFullYear()} Datum Cloud</p>
             </div>

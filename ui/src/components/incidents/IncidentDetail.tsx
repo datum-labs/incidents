@@ -99,23 +99,23 @@ export function IncidentDetail({
 
   if (isLoading) {
     return (
-      <div className={cn('incidents-animate-pulse incidents-space-y-4', className)}>
-        <div className="incidents-h-8 incidents-bg-muted incidents-rounded incidents-w-2/3" />
-        <div className="incidents-h-4 incidents-bg-muted incidents-rounded incidents-w-1/3" />
-        <div className="incidents-h-32 incidents-bg-muted incidents-rounded" />
+      <div className={cn('incidents:animate-pulse incidents:space-y-4', className)}>
+        <div className="incidents:h-8 incidents:bg-muted incidents:rounded incidents:w-2/3" />
+        <div className="incidents:h-4 incidents:bg-muted incidents:rounded incidents:w-1/3" />
+        <div className="incidents:h-32 incidents:bg-muted incidents:rounded" />
       </div>
     );
   }
 
   if (error || !incident) {
     return (
-      <Card className={cn('incidents-border-destructive', className)}>
-        <CardContent className="incidents-p-4">
-          <p className="incidents-text-destructive incidents-text-sm">
+      <Card className={cn('incidents:border-destructive', className)}>
+        <CardContent className="incidents:p-4">
+          <p className="incidents:text-destructive incidents:text-sm">
             Failed to load incident: {(error as Error)?.message || 'Incident not found'}
           </p>
           {onBack && (
-            <Button variant="outline" size="sm" onClick={onBack} className="incidents-mt-2">
+            <Button variant="outline" size="sm" onClick={onBack} className="incidents:mt-2">
               Go Back
             </Button>
           )}
@@ -128,35 +128,35 @@ export function IncidentDetail({
   const isActive = phase === 'active';
 
   return (
-    <div className={cn('incidents-space-y-6', className)}>
+    <div className={cn('incidents:space-y-6', className)}>
       {/* Header */}
-      <div className="incidents-space-y-4">
-        <div className="incidents-flex incidents-items-start incidents-justify-between">
-          <div className="incidents-space-y-1">
-            <h1 className="incidents-text-2xl incidents-font-bold">{incident.spec.title}</h1>
-            <p className="incidents-text-sm incidents-text-muted-foreground">
+      <div className="incidents:space-y-4">
+        <div className="incidents:flex incidents:items-start incidents:justify-between">
+          <div className="incidents:space-y-1">
+            <h1 className="incidents:text-2xl incidents:font-bold">{incident.spec.title}</h1>
+            <p className="incidents:text-sm incidents:text-muted-foreground">
               {incident.metadata.name}
             </p>
           </div>
-          <div className="incidents-flex incidents-items-center incidents-gap-2">
+          <div className="incidents:flex incidents:items-center incidents:gap-2">
             {incident.spec.isDrill && (
               <Badge variant="drill">Drill</Badge>
             )}
-            <Badge variant={isActive ? 'active' : 'resolved'} className="incidents-text-sm">
+            <Badge variant={isActive ? 'active' : 'resolved'} className="incidents:text-sm">
               {phase}
             </Badge>
           </div>
         </div>
 
         {/* Actions */}
-        <div className="incidents-flex incidents-items-center incidents-gap-2">
+        <div className="incidents:flex incidents:items-center incidents:gap-2">
           {isActive ? (
             <Button
               onClick={handleResolve}
               disabled={updateIncident.isPending}
-              className="incidents-bg-status-resolved hover:incidents-bg-status-resolved/90"
+              className="incidents:bg-status-resolved incidents:hover:bg-status-resolved/90"
             >
-              <CheckCircle className="incidents-h-4 incidents-w-4 incidents-mr-2" />
+              <CheckCircle className="incidents:h-4 incidents:w-4 incidents:mr-2" />
               Resolve Incident
             </Button>
           ) : (
@@ -165,7 +165,7 @@ export function IncidentDetail({
               onClick={handleReopen}
               disabled={updateIncident.isPending}
             >
-              <AlertCircle className="incidents-h-4 incidents-w-4 incidents-mr-2" />
+              <AlertCircle className="incidents:h-4 incidents:w-4 incidents:mr-2" />
               Reopen Incident
             </Button>
           )}
@@ -175,7 +175,7 @@ export function IncidentDetail({
             onClick={handleDelete}
             disabled={deleteIncident.isPending}
           >
-            <Trash2 className="incidents-h-4 incidents-w-4" />
+            <Trash2 className="incidents:h-4 incidents:w-4" />
           </Button>
         </div>
       </div>
@@ -183,33 +183,33 @@ export function IncidentDetail({
       <Separator />
 
       {/* Info Grid */}
-      <div className="incidents-grid incidents-grid-cols-2 md:incidents-grid-cols-4 incidents-gap-4">
+      <div className="incidents:grid incidents:grid-cols-2 incidents:md:grid-cols-4 incidents:gap-4">
         {/* Severity */}
         <Card>
-          <CardContent className="incidents-p-4">
-            <div className="incidents-flex incidents-items-center incidents-gap-2 incidents-text-sm incidents-text-muted-foreground incidents-mb-1">
-              <AlertCircle className="incidents-h-4 incidents-w-4" />
+          <CardContent className="incidents:p-4">
+            <div className="incidents:flex incidents:items-center incidents:gap-2 incidents:text-sm incidents:text-muted-foreground incidents:mb-1">
+              <AlertCircle className="incidents:h-4 incidents:w-4" />
               Severity
             </div>
             {severity ? (
               <SeverityBadge severity={severity} />
             ) : (
-              <span className="incidents-text-muted-foreground">Not set</span>
+              <span className="incidents:text-muted-foreground">Not set</span>
             )}
           </CardContent>
         </Card>
 
         {/* Created */}
         <Card>
-          <CardContent className="incidents-p-4">
-            <div className="incidents-flex incidents-items-center incidents-gap-2 incidents-text-sm incidents-text-muted-foreground incidents-mb-1">
-              <Calendar className="incidents-h-4 incidents-w-4" />
+          <CardContent className="incidents:p-4">
+            <div className="incidents:flex incidents:items-center incidents:gap-2 incidents:text-sm incidents:text-muted-foreground incidents:mb-1">
+              <Calendar className="incidents:h-4 incidents:w-4" />
               Created
             </div>
-            <div className="incidents-font-medium">
+            <div className="incidents:font-medium">
               {formatRelativeTime(incident.status?.createdTime)}
             </div>
-            <div className="incidents-text-xs incidents-text-muted-foreground">
+            <div className="incidents:text-xs incidents:text-muted-foreground">
               {formatTimestamp(incident.status?.createdTime)}
             </div>
           </CardContent>
@@ -217,12 +217,12 @@ export function IncidentDetail({
 
         {/* Duration */}
         <Card>
-          <CardContent className="incidents-p-4">
-            <div className="incidents-flex incidents-items-center incidents-gap-2 incidents-text-sm incidents-text-muted-foreground incidents-mb-1">
-              <Clock className="incidents-h-4 incidents-w-4" />
+          <CardContent className="incidents:p-4">
+            <div className="incidents:flex incidents:items-center incidents:gap-2 incidents:text-sm incidents:text-muted-foreground incidents:mb-1">
+              <Clock className="incidents:h-4 incidents:w-4" />
               {isActive ? 'Duration' : 'Resolved'}
             </div>
-            <div className="incidents-font-medium">
+            <div className="incidents:font-medium">
               {isActive
                 ? formatRelativeTime(incident.status?.createdTime)
                 : formatRelativeTime(incident.status?.closedTime)}
@@ -232,12 +232,12 @@ export function IncidentDetail({
 
         {/* Assigned */}
         <Card>
-          <CardContent className="incidents-p-4">
-            <div className="incidents-flex incidents-items-center incidents-gap-2 incidents-text-sm incidents-text-muted-foreground incidents-mb-1">
-              <Users className="incidents-h-4 incidents-w-4" />
+          <CardContent className="incidents:p-4">
+            <div className="incidents:flex incidents:items-center incidents:gap-2 incidents:text-sm incidents:text-muted-foreground incidents:mb-1">
+              <Users className="incidents:h-4 incidents:w-4" />
               Assigned
             </div>
-            <div className="incidents-font-medium">
+            <div className="incidents:font-medium">
               {incident.spec.roles?.length || 0} people
             </div>
           </CardContent>
@@ -247,11 +247,11 @@ export function IncidentDetail({
       {/* Summary */}
       {incident.spec.summary && (
         <Card>
-          <CardHeader className="incidents-pb-2">
-            <CardTitle className="incidents-text-sm">Summary</CardTitle>
+          <CardHeader className="incidents:pb-2">
+            <CardTitle className="incidents:text-sm">Summary</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="incidents-text-sm">{incident.spec.summary}</p>
+            <p className="incidents:text-sm">{incident.spec.summary}</p>
           </CardContent>
         </Card>
       )}
@@ -259,14 +259,14 @@ export function IncidentDetail({
       {/* Labels */}
       {incident.spec.labels && incident.spec.labels.length > 0 && (
         <Card>
-          <CardHeader className="incidents-pb-2">
-            <CardTitle className="incidents-text-sm incidents-flex incidents-items-center incidents-gap-2">
-              <Tag className="incidents-h-4 incidents-w-4" />
+          <CardHeader className="incidents:pb-2">
+            <CardTitle className="incidents:text-sm incidents:flex incidents:items-center incidents:gap-2">
+              <Tag className="incidents:h-4 incidents:w-4" />
               Labels
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="incidents-flex incidents-flex-wrap incidents-gap-2">
+            <div className="incidents:flex incidents:flex-wrap incidents:gap-2">
               {incident.spec.labels.map((label) => (
                 <Badge key={`${label.key}:${label.value}`} variant="outline">
                   {label.key}: {label.value}
@@ -280,25 +280,25 @@ export function IncidentDetail({
       {/* Roles */}
       {incident.spec.roles && incident.spec.roles.length > 0 && (
         <Card>
-          <CardHeader className="incidents-pb-2">
-            <CardTitle className="incidents-text-sm incidents-flex incidents-items-center incidents-gap-2">
-              <Users className="incidents-h-4 incidents-w-4" />
+          <CardHeader className="incidents:pb-2">
+            <CardTitle className="incidents:text-sm incidents:flex incidents:items-center incidents:gap-2">
+              <Users className="incidents:h-4 incidents:w-4" />
               Roles
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="incidents-space-y-2">
+            <div className="incidents:space-y-2">
               {incident.spec.roles.map((role, index) => (
                 <div
                   key={index}
-                  className="incidents-flex incidents-items-center incidents-gap-3"
+                  className="incidents:flex incidents:items-center incidents:gap-3"
                 >
-                  <Avatar className="incidents-h-8 incidents-w-8">
+                  <Avatar className="incidents:h-8! incidents:w-8!">
                     <AvatarFallback>{getInitials(role.userID)}</AvatarFallback>
                   </Avatar>
                   <div>
-                    <div className="incidents-font-medium incidents-capitalize">{role.role}</div>
-                    <div className="incidents-text-xs incidents-text-muted-foreground">
+                    <div className="incidents:font-medium incidents:capitalize">{role.role}</div>
+                    <div className="incidents:text-xs incidents:text-muted-foreground">
                       {role.userID}
                     </div>
                   </div>

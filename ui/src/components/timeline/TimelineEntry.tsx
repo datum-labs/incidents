@@ -23,10 +23,10 @@ export function TimelineEntry({ event, className }: TimelineEntryProps) {
   const getEventIcon = () => {
     switch (eventType) {
       case 'status_change':
-        return <RefreshCw className="incidents-h-4 incidents-w-4" />;
+        return <RefreshCw className="incidents:h-4 incidents:w-4" />;
       case 'note':
       default:
-        return <MessageSquare className="incidents-h-4 incidents-w-4" />;
+        return <MessageSquare className="incidents:h-4 incidents:w-4" />;
     }
   };
 
@@ -41,44 +41,44 @@ export function TimelineEntry({ event, className }: TimelineEntryProps) {
   };
 
   return (
-    <div className={cn('incidents-flex incidents-gap-3', className)}>
+    <div className={cn('incidents:flex incidents:gap-3', className)}>
       {/* Timeline indicator */}
-      <div className="incidents-flex incidents-flex-col incidents-items-center">
-        <div className="incidents-flex incidents-h-8 incidents-w-8 incidents-items-center incidents-justify-center incidents-rounded-full incidents-bg-muted incidents-text-muted-foreground">
+      <div className="incidents:flex incidents:flex-col incidents:items-center">
+        <div className="incidents:flex incidents:h-8 incidents:w-8 incidents:items-center incidents:justify-center incidents:rounded-full incidents:bg-muted incidents:text-muted-foreground">
           {getEventIcon()}
         </div>
-        <div className="incidents-flex-1 incidents-w-px incidents-bg-border incidents-my-2" />
+        <div className="incidents:flex-1 incidents:w-px incidents:bg-border incidents:my-2" />
       </div>
 
       {/* Content */}
-      <Card className="incidents-flex-1 incidents-mb-4">
-        <CardContent className="incidents-p-4">
-          <div className="incidents-flex incidents-items-start incidents-justify-between incidents-mb-2">
-            <div className="incidents-flex incidents-items-center incidents-gap-2">
-              <Badge variant="secondary" className="incidents-text-xs">
+      <Card className="incidents:flex-1 incidents:mb-4">
+        <CardContent className="incidents:p-4">
+          <div className="incidents:flex incidents:items-start incidents:justify-between incidents:mb-2">
+            <div className="incidents:flex incidents:items-center incidents:gap-2">
+              <Badge variant="secondary" className="incidents:text-xs">
                 {getEventTypeLabel()}
               </Badge>
-              <span className="incidents-text-xs incidents-text-muted-foreground">
+              <span className="incidents:text-xs incidents:text-muted-foreground">
                 {event.metadata.name}
               </span>
             </div>
-            <div className="incidents-text-xs incidents-text-muted-foreground" title={formatTimestamp(eventTime)}>
+            <div className="incidents:text-xs incidents:text-muted-foreground" title={formatTimestamp(eventTime)}>
               {formatRelativeTime(eventTime)}
             </div>
           </div>
 
           {/* Markdown content */}
-          <div className="incidents-prose incidents-prose-sm incidents-max-w-none incidents-text-foreground">
+          <div className="incidents:prose incidents:prose-sm incidents:max-w-none incidents:text-foreground">
             <ReactMarkdown
               components={{
                 // Style markdown elements to match the design
                 p: ({ children }) => (
-                  <p className="incidents-mb-2 incidents-last:incidents-mb-0">{children}</p>
+                  <p className="incidents:mb-2">{children}</p>
                 ),
                 a: ({ children, href }) => (
                   <a
                     href={href}
-                    className="incidents-text-primary incidents-underline"
+                    className="incidents:text-primary incidents:underline"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -86,20 +86,20 @@ export function TimelineEntry({ event, className }: TimelineEntryProps) {
                   </a>
                 ),
                 code: ({ children }) => (
-                  <code className="incidents-bg-muted incidents-px-1 incidents-py-0.5 incidents-rounded incidents-text-sm">
+                  <code className="incidents:bg-muted incidents:px-1 incidents:py-0.5 incidents:rounded incidents:text-sm">
                     {children}
                   </code>
                 ),
                 pre: ({ children }) => (
-                  <pre className="incidents-bg-muted incidents-p-2 incidents-rounded incidents-overflow-x-auto incidents-text-sm">
+                  <pre className="incidents:bg-muted incidents:p-2 incidents:rounded incidents:overflow-x-auto incidents:text-sm">
                     {children}
                   </pre>
                 ),
                 ul: ({ children }) => (
-                  <ul className="incidents-list-disc incidents-list-inside incidents-mb-2">{children}</ul>
+                  <ul className="incidents:list-disc incidents:list-inside incidents:mb-2">{children}</ul>
                 ),
                 ol: ({ children }) => (
-                  <ol className="incidents-list-decimal incidents-list-inside incidents-mb-2">{children}</ol>
+                  <ol className="incidents:list-decimal incidents:list-inside incidents:mb-2">{children}</ol>
                 ),
               }}
             >

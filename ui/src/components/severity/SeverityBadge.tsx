@@ -26,7 +26,7 @@ export function SeverityBadge({ severity, color, className }: SeverityBadgeProps
   return (
     <Badge
       variant={style ? undefined : 'secondary'}
-      className={cn('incidents-font-medium', className)}
+      className={cn('incidents:font-medium', className)}
       style={style}
     >
       {displayName}

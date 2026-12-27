@@ -13,6 +13,12 @@ describe('cn', () => {
   it('merges tailwind classes correctly', () => {
     expect(cn('px-2 py-1', 'px-4')).toBe('py-1 px-4');
   });
+
+  it('leaves incidents-prefixed classes for the stylesheet order to settle', () => {
+    expect(cn('incidents:p-6 incidents:pt-0', 'incidents:p-4')).toBe(
+      'incidents:p-6 incidents:pt-0 incidents:p-4'
+    );
+  });
 });
 
 describe('toResourceName', () => {

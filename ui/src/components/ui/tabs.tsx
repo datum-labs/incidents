@@ -11,7 +11,7 @@ const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      'incidents-inline-flex incidents-h-10 incidents-items-center incidents-justify-center incidents-rounded-md incidents-bg-muted incidents-p-1 incidents-text-muted-foreground',
+      'incidents:inline-flex incidents:h-10 incidents:items-center incidents:justify-center incidents:rounded-md incidents:bg-muted incidents:p-1 incidents:text-muted-foreground',
       className
     )}
     {...props}
@@ -26,7 +26,7 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      'incidents-inline-flex incidents-items-center incidents-justify-center incidents-whitespace-nowrap incidents-rounded-sm incidents-px-3 incidents-py-1.5 incidents-text-sm incidents-font-medium incidents-ring-offset-background incidents-transition-all focus-visible:incidents-outline-none focus-visible:incidents-ring-2 focus-visible:incidents-ring-ring focus-visible:incidents-ring-offset-2 disabled:incidents-pointer-events-none disabled:incidents-opacity-50 data-[state=active]:incidents-bg-background data-[state=active]:incidents-text-foreground data-[state=active]:incidents-shadow-sm',
+      'incidents:inline-flex incidents:items-center incidents:justify-center incidents:whitespace-nowrap incidents:rounded-sm incidents:px-3 incidents:py-1.5 incidents:text-sm incidents:font-medium incidents:ring-offset-background incidents:transition-all incidents:focus-visible:outline-hidden incidents:focus-visible:ring-2 incidents:focus-visible:ring-ring incidents:focus-visible:ring-offset-2 incidents:disabled:pointer-events-none incidents:disabled:opacity-50 incidents:data-[state=active]:bg-background incidents:data-[state=active]:text-foreground incidents:data-[state=active]:shadow-xs',
       className
     )}
     {...props}
@@ -41,7 +41,7 @@ const TabsContent = React.forwardRef<
   <TabsPrimitive.Content
     ref={ref}
     className={cn(
-      'incidents-mt-2 incidents-ring-offset-background focus-visible:incidents-outline-none focus-visible:incidents-ring-2 focus-visible:incidents-ring-ring focus-visible:incidents-ring-offset-2',
+      'incidents:mt-2 incidents:ring-offset-background incidents:focus-visible:outline-hidden incidents:focus-visible:ring-2 incidents:focus-visible:ring-ring incidents:focus-visible:ring-offset-2',
       className
     )}
     {...props}

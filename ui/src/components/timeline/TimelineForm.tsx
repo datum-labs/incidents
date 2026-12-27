@@ -64,11 +64,11 @@ export function TimelineForm({
 
   return (
     <Card className={className}>
-      <CardContent className="incidents-p-4">
-        <form onSubmit={handleSubmit} className="incidents-space-y-3">
-          <div className="incidents-flex incidents-items-center incidents-gap-2">
+      <CardContent className="incidents:p-4">
+        <form onSubmit={handleSubmit} className="incidents:space-y-3">
+          <div className="incidents:flex incidents:items-center incidents:gap-2">
             <Select value={eventType} onValueChange={setEventType}>
-              <SelectTrigger className="incidents-w-[140px]">
+              <SelectTrigger className="incidents:w-[140px]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -76,7 +76,7 @@ export function TimelineForm({
                 <SelectItem value="status_change">Status Change</SelectItem>
               </SelectContent>
             </Select>
-            <span className="incidents-text-sm incidents-text-muted-foreground">
+            <span className="incidents:text-sm incidents:text-muted-foreground">
               Add a new entry to the timeline
             </span>
           </div>
@@ -88,8 +88,8 @@ export function TimelineForm({
             rows={3}
           />
 
-          <div className="incidents-flex incidents-justify-between incidents-items-center">
-            <span className="incidents-text-xs incidents-text-muted-foreground">
+          <div className="incidents:flex incidents:justify-between incidents:items-center">
+            <span className="incidents:text-xs incidents:text-muted-foreground">
               Supports Markdown formatting
             </span>
             <Button
@@ -97,13 +97,13 @@ export function TimelineForm({
               disabled={!body.trim() || createEvent.isPending}
               size="sm"
             >
-              <Send className="incidents-h-4 incidents-w-4 incidents-mr-2" />
+              <Send className="incidents:h-4 incidents:w-4 incidents:mr-2" />
               {createEvent.isPending ? 'Posting...' : 'Post Update'}
             </Button>
           </div>
 
           {createEvent.isError && (
-            <p className="incidents-text-sm incidents-text-destructive">
+            <p className="incidents:text-sm incidents:text-destructive">
               Failed to post: {(createEvent.error as Error).message}
             </p>
           )}

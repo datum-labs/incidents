@@ -90,12 +90,12 @@ export function IncidentList({
 
   if (error) {
     return (
-      <div className={cn('incidents-p-4 incidents-border incidents-border-destructive incidents-rounded-md', className)}>
-        <p className="incidents-text-destructive incidents-text-sm">
+      <div className={cn('incidents:p-4 incidents:border incidents:border-destructive incidents:rounded-md', className)}>
+        <p className="incidents:text-destructive incidents:text-sm">
           Failed to load incidents: {(error as Error).message}
         </p>
-        <Button variant="outline" size="sm" onClick={() => refetch()} className="incidents-mt-2">
-          <RefreshCw className="incidents-h-4 incidents-w-4 incidents-mr-2" />
+        <Button variant="outline" size="sm" onClick={() => refetch()} className="incidents:mt-2">
+          <RefreshCw className="incidents:h-4 incidents:w-4 incidents:mr-2" />
           Retry
         </Button>
       </div>
@@ -103,31 +103,31 @@ export function IncidentList({
   }
 
   return (
-    <div className={cn('incidents-space-y-4', className)}>
+    <div className={cn('incidents:space-y-4', className)}>
       {showControls && (
-        <div className="incidents-space-y-3">
+        <div className="incidents:space-y-3">
           {/* Search */}
-          <div className="incidents-relative">
-            <Search className="incidents-absolute incidents-left-3 incidents-top-1/2 incidents--translate-y-1/2 incidents-h-4 incidents-w-4 incidents-text-muted-foreground" />
+          <div className="incidents:relative">
+            <Search className="incidents:absolute incidents:left-3 incidents:top-1/2 incidents:-translate-y-1/2 incidents:h-4 incidents:w-4 incidents:text-muted-foreground" />
             <Input
               placeholder="Search incidents..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="incidents-pl-10"
+              className="incidents:pl-10"
             />
           </div>
 
           {/* Filter tabs */}
-          <div className="incidents-flex incidents-items-center incidents-gap-2">
-            <Filter className="incidents-h-4 incidents-w-4 incidents-text-muted-foreground" />
-            <div className="incidents-flex incidents-gap-1">
+          <div className="incidents:flex incidents:items-center incidents:gap-2">
+            <Filter className="incidents:h-4 incidents:w-4 incidents:text-muted-foreground" />
+            <div className="incidents:flex incidents:gap-1">
               <Button
                 variant={localStatusFilter === 'all' ? 'default' : 'outline'}
                 size="sm"
                 onClick={() => setLocalStatusFilter('all')}
               >
                 All
-                <Badge variant="secondary" className="incidents-ml-1.5">
+                <Badge variant="secondary" className="incidents:ml-1.5">
                   {(incidentsData?.items.length || 0)}
                 </Badge>
               </Button>
@@ -137,7 +137,7 @@ export function IncidentList({
                 onClick={() => setLocalStatusFilter('active')}
               >
                 Active
-                <Badge variant="active" className="incidents-ml-1.5">
+                <Badge variant="active" className="incidents:ml-1.5">
                   {activeCount}
                 </Badge>
               </Button>
@@ -147,7 +147,7 @@ export function IncidentList({
                 onClick={() => setLocalStatusFilter('resolved')}
               >
                 Resolved
-                <Badge variant="resolved" className="incidents-ml-1.5">
+                <Badge variant="resolved" className="incidents:ml-1.5">
                   {resolvedCount}
                 </Badge>
               </Button>
@@ -157,9 +157,9 @@ export function IncidentList({
               size="icon"
               onClick={() => refetch()}
               disabled={isFetching}
-              className="incidents-ml-auto"
+              className="incidents:ml-auto"
             >
-              <RefreshCw className={cn('incidents-h-4 incidents-w-4', isFetching && 'incidents-animate-spin')} />
+              <RefreshCw className={cn('incidents:h-4 incidents:w-4', isFetching && 'incidents:animate-spin')} />
             </Button>
           </div>
         </div>
@@ -167,10 +167,10 @@ export function IncidentList({
 
       {/* Loading state */}
       {isLoading && (
-        <div className="incidents-space-y-3">
+        <div className="incidents:space-y-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="incidents-animate-pulse">
-              <div className="incidents-h-32 incidents-bg-muted incidents-rounded-lg" />
+            <div key={i} className="incidents:animate-pulse">
+              <div className="incidents:h-32 incidents:bg-muted incidents:rounded-lg" />
             </div>
           ))}
         </div>
@@ -178,8 +178,8 @@ export function IncidentList({
 
       {/* Empty state */}
       {!isLoading && filteredIncidents.length === 0 && (
-        <div className="incidents-text-center incidents-py-12">
-          <p className="incidents-text-muted-foreground">
+        <div className="incidents:text-center incidents:py-12">
+          <p className="incidents:text-muted-foreground">
             {searchTerm || localStatusFilter !== 'all'
               ? 'No incidents match your filters'
               : 'No incidents found'}
@@ -189,7 +189,7 @@ export function IncidentList({
 
       {/* Incident list */}
       {!isLoading && filteredIncidents.length > 0 && (
-        <div className="incidents-space-y-3">
+        <div className="incidents:space-y-3">
           {filteredIncidents.map((incident) => (
             <IncidentCard
               key={incident.metadata.name}

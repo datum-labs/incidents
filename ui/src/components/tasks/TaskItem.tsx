@@ -78,46 +78,46 @@ export function TaskItem({ task, onUpdated, className }: TaskItemProps) {
   return (
     <Card
       className={cn(
-        'incidents-transition-colors',
-        isDone && 'incidents-opacity-60',
+        'incidents:transition-colors',
+        isDone && 'incidents:opacity-60',
         className
       )}
     >
-      <CardContent className="incidents-p-4">
-        <div className="incidents-flex incidents-items-start incidents-gap-3">
+      <CardContent className="incidents:p-4">
+        <div className="incidents:flex incidents:items-start incidents:gap-3">
           {/* Checkbox for quick done toggle */}
           <Checkbox
             checked={isDone}
             onCheckedChange={(checked) =>
               handleStatusChange(checked ? 'done' : 'todo')
             }
-            className="incidents-mt-1"
+            className="incidents:mt-1"
           />
 
           {/* Content */}
-          <div className="incidents-flex-1 incidents-min-w-0">
+          <div className="incidents:flex-1 incidents:min-w-0">
             <p
               className={cn(
-                'incidents-text-sm',
-                isDone && 'incidents-line-through incidents-text-muted-foreground'
+                'incidents:text-sm',
+                isDone && 'incidents:line-through incidents:text-muted-foreground'
               )}
             >
               {task.spec.text}
             </p>
 
-            <div className="incidents-flex incidents-items-center incidents-gap-2 incidents-mt-2">
-              <Badge variant={getStatusBadgeVariant()} className="incidents-text-xs">
+            <div className="incidents:flex incidents:items-center incidents:gap-2 incidents:mt-2">
+              <Badge variant={getStatusBadgeVariant()} className="incidents:text-xs">
                 {getStatusLabel()}
               </Badge>
 
               {task.spec.assigneeUserID && (
-                <div className="incidents-flex incidents-items-center incidents-gap-1.5">
-                  <Avatar className="incidents-h-5 incidents-w-5">
-                    <AvatarFallback className="incidents-text-xs">
+                <div className="incidents:flex incidents:items-center incidents:gap-1.5">
+                  <Avatar className="incidents:h-5! incidents:w-5!">
+                    <AvatarFallback className="incidents:text-xs">
                       {getInitials(task.spec.assigneeUserID)}
                     </AvatarFallback>
                   </Avatar>
-                  <span className="incidents-text-xs incidents-text-muted-foreground">
+                  <span className="incidents:text-xs incidents:text-muted-foreground">
                     {task.spec.assigneeUserID}
                   </span>
                 </div>
@@ -126,7 +126,7 @@ export function TaskItem({ task, onUpdated, className }: TaskItemProps) {
           </div>
 
           {/* Actions */}
-          <div className="incidents-flex incidents-items-center incidents-gap-1">
+          <div className="incidents:flex incidents:items-center incidents:gap-1">
             {status === 'todo' && (
               <Button
                 variant="ghost"
@@ -135,7 +135,7 @@ export function TaskItem({ task, onUpdated, className }: TaskItemProps) {
                 disabled={updateTask.isPending}
                 title="Start task"
               >
-                <PlayCircle className="incidents-h-4 incidents-w-4 incidents-text-task-progress" />
+                <PlayCircle className="incidents:h-4 incidents:w-4 incidents:text-task-progress" />
               </Button>
             )}
             {status === 'progress' && (
@@ -146,7 +146,7 @@ export function TaskItem({ task, onUpdated, className }: TaskItemProps) {
                 disabled={updateTask.isPending}
                 title="Complete task"
               >
-                <CheckCircle className="incidents-h-4 incidents-w-4 incidents-text-task-done" />
+                <CheckCircle className="incidents:h-4 incidents:w-4 incidents:text-task-done" />
               </Button>
             )}
             <Button
@@ -156,7 +156,7 @@ export function TaskItem({ task, onUpdated, className }: TaskItemProps) {
               disabled={deleteTask.isPending}
               title="Delete task"
             >
-              <Trash2 className="incidents-h-4 incidents-w-4 incidents-text-destructive" />
+              <Trash2 className="incidents:h-4 incidents:w-4 incidents:text-destructive" />
             </Button>
           </div>
         </div>

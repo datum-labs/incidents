@@ -59,10 +59,10 @@ export function SeveritySelect({
       <SelectContent>
         {sortedSeverities.map((severity) => (
           <SelectItem key={severity.metadata.name} value={severity.metadata.name}>
-            <div className="incidents-flex incidents-items-center incidents-gap-2">
+            <div className="incidents:flex incidents:items-center incidents:gap-2">
               <SeverityBadge severity={severity} />
               {severity.spec.description && (
-                <span className="incidents-text-xs incidents-text-muted-foreground incidents-truncate incidents-max-w-[200px]">
+                <span className="incidents:text-xs incidents:text-muted-foreground incidents:truncate incidents:max-w-[200px]">
                   {severity.spec.description}
                 </span>
               )}
@@ -70,7 +70,7 @@ export function SeveritySelect({
           </SelectItem>
         ))}
         {sortedSeverities.length === 0 && !isLoading && (
-          <div className="incidents-py-2 incidents-px-3 incidents-text-sm incidents-text-muted-foreground">
+          <div className="incidents:py-2 incidents:px-3 incidents:text-sm incidents:text-muted-foreground">
             No severities configured
           </div>
         )}

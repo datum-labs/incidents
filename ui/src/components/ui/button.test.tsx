@@ -10,24 +10,24 @@ describe('Button', () => {
 
   it('applies variant classes correctly', () => {
     const { rerender } = render(<Button variant="destructive">Delete</Button>);
-    expect(screen.getByRole('button')).toHaveClass('incidents-bg-destructive');
+    expect(screen.getByRole('button')).toHaveClass('incidents:bg-destructive');
 
     rerender(<Button variant="outline">Outline</Button>);
-    expect(screen.getByRole('button')).toHaveClass('incidents-border');
+    expect(screen.getByRole('button')).toHaveClass('incidents:border');
 
     rerender(<Button variant="ghost">Ghost</Button>);
-    expect(screen.getByRole('button')).not.toHaveClass('incidents-bg-primary');
+    expect(screen.getByRole('button')).not.toHaveClass('incidents:bg-primary');
   });
 
   it('applies size classes correctly', () => {
     const { rerender } = render(<Button size="sm">Small</Button>);
-    expect(screen.getByRole('button')).toHaveClass('incidents-h-9');
+    expect(screen.getByRole('button')).toHaveClass('incidents:h-9');
 
     rerender(<Button size="lg">Large</Button>);
-    expect(screen.getByRole('button')).toHaveClass('incidents-h-11');
+    expect(screen.getByRole('button')).toHaveClass('incidents:h-11');
 
     rerender(<Button size="icon">Icon</Button>);
-    expect(screen.getByRole('button')).toHaveClass('incidents-w-10');
+    expect(screen.getByRole('button')).toHaveClass('incidents:w-10');
   });
 
   it('handles click events', () => {

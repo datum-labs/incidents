@@ -37,11 +37,11 @@ export function Timeline({
 
   if (isLoading) {
     return (
-      <div className={cn('incidents-space-y-4', className)}>
+      <div className={cn('incidents:space-y-4', className)}>
         {[1, 2, 3].map((i) => (
-          <div key={i} className="incidents-flex incidents-gap-3 incidents-animate-pulse">
-            <div className="incidents-h-8 incidents-w-8 incidents-rounded-full incidents-bg-muted" />
-            <div className="incidents-flex-1 incidents-h-24 incidents-bg-muted incidents-rounded-lg" />
+          <div key={i} className="incidents:flex incidents:gap-3 incidents:animate-pulse">
+            <div className="incidents:h-8 incidents:w-8 incidents:rounded-full incidents:bg-muted" />
+            <div className="incidents:flex-1 incidents:h-24 incidents:bg-muted incidents:rounded-lg" />
           </div>
         ))}
       </div>
@@ -50,12 +50,12 @@ export function Timeline({
 
   if (error) {
     return (
-      <div className={cn('incidents-p-4 incidents-border incidents-border-destructive incidents-rounded-md', className)}>
-        <p className="incidents-text-destructive incidents-text-sm">
+      <div className={cn('incidents:p-4 incidents:border incidents:border-destructive incidents:rounded-md', className)}>
+        <p className="incidents:text-destructive incidents:text-sm">
           Failed to load timeline: {(error as Error).message}
         </p>
-        <Button variant="outline" size="sm" onClick={() => refetch()} className="incidents-mt-2">
-          <RefreshCw className="incidents-h-4 incidents-w-4 incidents-mr-2" />
+        <Button variant="outline" size="sm" onClick={() => refetch()} className="incidents:mt-2">
+          <RefreshCw className="incidents:h-4 incidents:w-4 incidents:mr-2" />
           Retry
         </Button>
       </div>
@@ -63,29 +63,29 @@ export function Timeline({
   }
 
   return (
-    <div className={cn('incidents-space-y-4', className)}>
+    <div className={cn('incidents:space-y-4', className)}>
       {/* Add event form */}
       {showForm && (
         <TimelineForm incidentName={incidentName} onCreated={() => refetch()} />
       )}
 
       {/* Refresh button */}
-      <div className="incidents-flex incidents-justify-end">
+      <div className="incidents:flex incidents:justify-end">
         <Button
           variant="ghost"
           size="sm"
           onClick={() => refetch()}
           disabled={isFetching}
         >
-          <RefreshCw className={cn('incidents-h-4 incidents-w-4 incidents-mr-2', isFetching && 'incidents-animate-spin')} />
+          <RefreshCw className={cn('incidents:h-4 incidents:w-4 incidents:mr-2', isFetching && 'incidents:animate-spin')} />
           Refresh
         </Button>
       </div>
 
       {/* Empty state */}
       {sortedEvents.length === 0 && (
-        <div className="incidents-text-center incidents-py-8">
-          <p className="incidents-text-muted-foreground">
+        <div className="incidents:text-center incidents:py-8">
+          <p className="incidents:text-muted-foreground">
             No timeline events yet. Add the first update above.
           </p>
         </div>

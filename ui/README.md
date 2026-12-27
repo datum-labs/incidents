@@ -36,6 +36,15 @@ function App() {
 }
 ```
 
+### Embedding the stylesheet
+
+- The stylesheet sits in cascade layers, so any host CSS outside a layer overrides these components, including a host's button or border reset.
+- Its own page-wide reset also applies to the host's elements, so host styles placed in an earlier layer lose to it.
+- It is prebuilt. A class that is not already in the shipped stylesheet does nothing, and that includes most `!` classes.
+- The class prefix now ends in a colon instead of a hyphen.
+- The dark palette ships. Dialogs and menus attach to the page body, so the `dark` class belongs on `html` or `body`.
+- The oldest supported browsers are Safari 16.4, Chrome 111 and Firefox 128.
+
 ### Standalone Development
 
 ```bash

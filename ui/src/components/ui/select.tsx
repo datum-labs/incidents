@@ -16,14 +16,14 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      'incidents-flex incidents-h-10 incidents-w-full incidents-items-center incidents-justify-between incidents-rounded-md incidents-border incidents-border-input incidents-bg-background incidents-px-3 incidents-py-2 incidents-text-sm incidents-ring-offset-background placeholder:incidents-text-muted-foreground focus:incidents-outline-none focus:incidents-ring-2 focus:incidents-ring-ring focus:incidents-ring-offset-2 disabled:incidents-cursor-not-allowed disabled:incidents-opacity-50 [&>span]:incidents-line-clamp-1',
+      'incidents:flex incidents:h-10 incidents:w-full incidents:items-center incidents:justify-between incidents:rounded-md incidents:border incidents:border-input incidents:bg-background incidents:px-3 incidents:py-2 incidents:text-sm incidents:ring-offset-background incidents:placeholder:text-muted-foreground incidents:focus:outline-hidden incidents:focus:ring-2 incidents:focus:ring-ring incidents:focus:ring-offset-2 incidents:disabled:cursor-not-allowed incidents:disabled:opacity-50 incidents:[&>span]:line-clamp-1',
       className
     )}
     {...props}
   >
     {children}
     <SelectPrimitive.Icon asChild>
-      <ChevronDown className="incidents-h-4 incidents-w-4 incidents-opacity-50" />
+      <ChevronDown className="incidents:h-4 incidents:w-4 incidents:opacity-50" />
     </SelectPrimitive.Icon>
   </SelectPrimitive.Trigger>
 ));
@@ -36,12 +36,12 @@ const SelectScrollUpButton = React.forwardRef<
   <SelectPrimitive.ScrollUpButton
     ref={ref}
     className={cn(
-      'incidents-flex incidents-cursor-default incidents-items-center incidents-justify-center incidents-py-1',
+      'incidents:flex incidents:cursor-default incidents:items-center incidents:justify-center incidents:py-1',
       className
     )}
     {...props}
   >
-    <ChevronUp className="incidents-h-4 incidents-w-4" />
+    <ChevronUp className="incidents:h-4 incidents:w-4" />
   </SelectPrimitive.ScrollUpButton>
 ));
 SelectScrollUpButton.displayName = SelectPrimitive.ScrollUpButton.displayName;
@@ -53,12 +53,12 @@ const SelectScrollDownButton = React.forwardRef<
   <SelectPrimitive.ScrollDownButton
     ref={ref}
     className={cn(
-      'incidents-flex incidents-cursor-default incidents-items-center incidents-justify-center incidents-py-1',
+      'incidents:flex incidents:cursor-default incidents:items-center incidents:justify-center incidents:py-1',
       className
     )}
     {...props}
   >
-    <ChevronDown className="incidents-h-4 incidents-w-4" />
+    <ChevronDown className="incidents:h-4 incidents:w-4" />
   </SelectPrimitive.ScrollDownButton>
 ));
 SelectScrollDownButton.displayName =
@@ -72,9 +72,9 @@ const SelectContent = React.forwardRef<
     <SelectPrimitive.Content
       ref={ref}
       className={cn(
-        'incidents-relative incidents-z-50 incidents-max-h-96 incidents-min-w-[8rem] incidents-overflow-hidden incidents-rounded-md incidents-border incidents-bg-popover incidents-text-popover-foreground incidents-shadow-md data-[state=open]:incidents-animate-in data-[state=closed]:incidents-animate-out data-[state=closed]:incidents-fade-out-0 data-[state=open]:incidents-fade-in-0 data-[state=closed]:incidents-zoom-out-95 data-[state=open]:incidents-zoom-in-95 data-[side=bottom]:incidents-slide-in-from-top-2 data-[side=left]:incidents-slide-in-from-right-2 data-[side=right]:incidents-slide-in-from-left-2 data-[side=top]:incidents-slide-in-from-bottom-2',
+        'incidents:relative incidents:z-50 incidents:max-h-96 incidents:min-w-32 incidents:overflow-hidden incidents:rounded-md incidents:border incidents:bg-popover incidents:text-popover-foreground incidents:shadow-md incidents:data-[state=open]:animate-in incidents:data-[state=closed]:animate-out incidents:data-[state=closed]:fade-out-0 incidents:data-[state=open]:fade-in-0 incidents:data-[state=closed]:zoom-out-95 incidents:data-[state=open]:zoom-in-95 incidents:data-[side=bottom]:slide-in-from-top-2 incidents:data-[side=left]:slide-in-from-right-2 incidents:data-[side=right]:slide-in-from-left-2 incidents:data-[side=top]:slide-in-from-bottom-2',
         position === 'popper' &&
-          'data-[side=bottom]:incidents-translate-y-1 data-[side=left]:incidents--translate-x-1 data-[side=right]:incidents-translate-x-1 data-[side=top]:incidents--translate-y-1',
+          'incidents:data-[side=bottom]:translate-y-1 incidents:data-[side=left]:-translate-x-1 incidents:data-[side=right]:translate-x-1 incidents:data-[side=top]:-translate-y-1',
         className
       )}
       position={position}
@@ -83,9 +83,9 @@ const SelectContent = React.forwardRef<
       <SelectScrollUpButton />
       <SelectPrimitive.Viewport
         className={cn(
-          'incidents-p-1',
+          'incidents:p-1',
           position === 'popper' &&
-            'incidents-h-[var(--radix-select-trigger-height)] incidents-w-full incidents-min-w-[var(--radix-select-trigger-width)]'
+            'incidents:h-(--radix-select-trigger-height) incidents:w-full incidents:min-w-(--radix-select-trigger-width)'
         )}
       >
         {children}
@@ -102,7 +102,7 @@ const SelectLabel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Label
     ref={ref}
-    className={cn('incidents-py-1.5 incidents-pl-8 incidents-pr-2 incidents-text-sm incidents-font-semibold', className)}
+    className={cn('incidents:py-1.5 incidents:pl-8 incidents:pr-2 incidents:text-sm incidents:font-semibold', className)}
     {...props}
   />
 ));
@@ -115,14 +115,14 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      'incidents-relative incidents-flex incidents-w-full incidents-cursor-default incidents-select-none incidents-items-center incidents-rounded-sm incidents-py-1.5 incidents-pl-8 incidents-pr-2 incidents-text-sm incidents-outline-none focus:incidents-bg-accent focus:incidents-text-accent-foreground data-[disabled]:incidents-pointer-events-none data-[disabled]:incidents-opacity-50',
+      'incidents:relative incidents:flex incidents:w-full incidents:cursor-default incidents:select-none incidents:items-center incidents:rounded-sm incidents:py-1.5 incidents:pl-8 incidents:pr-2 incidents:text-sm incidents:outline-hidden incidents:focus:bg-accent incidents:focus:text-accent-foreground incidents:data-disabled:pointer-events-none incidents:data-disabled:opacity-50',
       className
     )}
     {...props}
   >
-    <span className="incidents-absolute incidents-left-2 incidents-flex incidents-h-3.5 incidents-w-3.5 incidents-items-center incidents-justify-center">
+    <span className="incidents:absolute incidents:left-2 incidents:flex incidents:h-3.5 incidents:w-3.5 incidents:items-center incidents:justify-center">
       <SelectPrimitive.ItemIndicator>
-        <Check className="incidents-h-4 incidents-w-4" />
+        <Check className="incidents:h-4 incidents:w-4" />
       </SelectPrimitive.ItemIndicator>
     </span>
     <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
@@ -136,7 +136,7 @@ const SelectSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Separator
     ref={ref}
-    className={cn('incidents--mx-1 incidents-my-1 incidents-h-px incidents-bg-muted', className)}
+    className={cn('incidents:-mx-1 incidents:my-1 incidents:h-px incidents:bg-muted', className)}
     {...props}
   />
 ));
