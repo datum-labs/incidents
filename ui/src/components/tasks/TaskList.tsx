@@ -57,10 +57,10 @@ export function TaskList({
 
   if (isLoading) {
     return (
-      <div className={cn('incidents-space-y-3', className)}>
+      <div className={cn('incidents:space-y-3', className)}>
         {[1, 2, 3].map((i) => (
-          <div key={i} className="incidents-animate-pulse">
-            <div className="incidents-h-16 incidents-bg-muted incidents-rounded-lg" />
+          <div key={i} className="incidents:animate-pulse">
+            <div className="incidents:h-16 incidents:bg-muted incidents:rounded-lg" />
           </div>
         ))}
       </div>
@@ -69,12 +69,12 @@ export function TaskList({
 
   if (error) {
     return (
-      <div className={cn('incidents-p-4 incidents-border incidents-border-destructive incidents-rounded-md', className)}>
-        <p className="incidents-text-destructive incidents-text-sm">
+      <div className={cn('incidents:p-4 incidents:border incidents:border-destructive incidents:rounded-md', className)}>
+        <p className="incidents:text-destructive incidents:text-sm">
           Failed to load tasks: {(error as Error).message}
         </p>
-        <Button variant="outline" size="sm" onClick={() => refetch()} className="incidents-mt-2">
-          <RefreshCw className="incidents-h-4 incidents-w-4 incidents-mr-2" />
+        <Button variant="outline" size="sm" onClick={() => refetch()} className="incidents:mt-2">
+          <RefreshCw className="incidents:h-4 incidents:w-4 incidents:mr-2" />
           Retry
         </Button>
       </div>
@@ -82,25 +82,25 @@ export function TaskList({
   }
 
   return (
-    <div className={cn('incidents-space-y-4', className)}>
+    <div className={cn('incidents:space-y-4', className)}>
       {/* Add task form */}
       {showForm && (
         <TaskForm incidentName={incidentName} onCreated={() => refetch()} />
       )}
 
       {/* Stats and refresh */}
-      <div className="incidents-flex incidents-items-center incidents-justify-between">
-        <div className="incidents-flex incidents-items-center incidents-gap-2">
-          <span className="incidents-text-sm incidents-text-muted-foreground">
+      <div className="incidents:flex incidents:items-center incidents:justify-between">
+        <div className="incidents:flex incidents:items-center incidents:gap-2">
+          <span className="incidents:text-sm incidents:text-muted-foreground">
             {allTasks.length} tasks
           </span>
-          <Badge variant="todo" className="incidents-text-xs">
+          <Badge variant="todo" className="incidents:text-xs">
             {groupedTasks.todo.length} to do
           </Badge>
-          <Badge variant="progress" className="incidents-text-xs">
+          <Badge variant="progress" className="incidents:text-xs">
             {groupedTasks.progress.length} in progress
           </Badge>
-          <Badge variant="done" className="incidents-text-xs">
+          <Badge variant="done" className="incidents:text-xs">
             {groupedTasks.done.length} done
           </Badge>
         </div>
@@ -110,15 +110,15 @@ export function TaskList({
           onClick={() => refetch()}
           disabled={isFetching}
         >
-          <RefreshCw className={cn('incidents-h-4 incidents-w-4 incidents-mr-2', isFetching && 'incidents-animate-spin')} />
+          <RefreshCw className={cn('incidents:h-4 incidents:w-4 incidents:mr-2', isFetching && 'incidents:animate-spin')} />
           Refresh
         </Button>
       </div>
 
       {/* Empty state */}
       {allTasks.length === 0 && (
-        <div className="incidents-text-center incidents-py-8">
-          <p className="incidents-text-muted-foreground">
+        <div className="incidents:text-center incidents:py-8">
+          <p className="incidents:text-muted-foreground">
             No tasks yet. Add the first task above.
           </p>
         </div>
@@ -126,17 +126,17 @@ export function TaskList({
 
       {/* Grouped task lists */}
       {groupByStatus ? (
-        <div className="incidents-space-y-6">
+        <div className="incidents:space-y-6">
           {/* To Do */}
           {groupedTasks.todo.length > 0 && (
-            <div className="incidents-space-y-2">
-              <h3 className="incidents-text-sm incidents-font-medium incidents-flex incidents-items-center incidents-gap-2">
+            <div className="incidents:space-y-2">
+              <h3 className="incidents:text-sm incidents:font-medium incidents:flex incidents:items-center incidents:gap-2">
                 <Badge variant="todo">To Do</Badge>
-                <span className="incidents-text-muted-foreground">
+                <span className="incidents:text-muted-foreground">
                   ({groupedTasks.todo.length})
                 </span>
               </h3>
-              <div className="incidents-space-y-2">
+              <div className="incidents:space-y-2">
                 {groupedTasks.todo.map((task) => (
                   <TaskItem
                     key={task.metadata.name}
@@ -150,14 +150,14 @@ export function TaskList({
 
           {/* In Progress */}
           {groupedTasks.progress.length > 0 && (
-            <div className="incidents-space-y-2">
-              <h3 className="incidents-text-sm incidents-font-medium incidents-flex incidents-items-center incidents-gap-2">
+            <div className="incidents:space-y-2">
+              <h3 className="incidents:text-sm incidents:font-medium incidents:flex incidents:items-center incidents:gap-2">
                 <Badge variant="progress">In Progress</Badge>
-                <span className="incidents-text-muted-foreground">
+                <span className="incidents:text-muted-foreground">
                   ({groupedTasks.progress.length})
                 </span>
               </h3>
-              <div className="incidents-space-y-2">
+              <div className="incidents:space-y-2">
                 {groupedTasks.progress.map((task) => (
                   <TaskItem
                     key={task.metadata.name}
@@ -171,14 +171,14 @@ export function TaskList({
 
           {/* Done */}
           {groupedTasks.done.length > 0 && (
-            <div className="incidents-space-y-2">
-              <h3 className="incidents-text-sm incidents-font-medium incidents-flex incidents-items-center incidents-gap-2">
+            <div className="incidents:space-y-2">
+              <h3 className="incidents:text-sm incidents:font-medium incidents:flex incidents:items-center incidents:gap-2">
                 <Badge variant="done">Done</Badge>
-                <span className="incidents-text-muted-foreground">
+                <span className="incidents:text-muted-foreground">
                   ({groupedTasks.done.length})
                 </span>
               </h3>
-              <div className="incidents-space-y-2">
+              <div className="incidents:space-y-2">
                 {groupedTasks.done.map((task) => (
                   <TaskItem
                     key={task.metadata.name}
@@ -192,7 +192,7 @@ export function TaskList({
         </div>
       ) : (
         /* Flat task list */
-        <div className="incidents-space-y-2">
+        <div className="incidents:space-y-2">
           {allTasks.map((task) => (
             <TaskItem
               key={task.metadata.name}

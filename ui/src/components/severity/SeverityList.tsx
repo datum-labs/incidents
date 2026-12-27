@@ -27,11 +27,11 @@ export function SeverityList({ onSeverityClick, className }: SeverityListProps) 
 
   if (isLoading) {
     return (
-      <div className={cn('incidents-space-y-2', className)}>
+      <div className={cn('incidents:space-y-2', className)}>
         {[1, 2, 3].map((i) => (
-          <Card key={i} className="incidents-animate-pulse">
-            <CardContent className="incidents-p-4">
-              <div className="incidents-h-6 incidents-bg-muted incidents-rounded incidents-w-1/3" />
+          <Card key={i} className="incidents:animate-pulse">
+            <CardContent className="incidents:p-4">
+              <div className="incidents:h-6 incidents:bg-muted incidents:rounded incidents:w-1/3" />
             </CardContent>
           </Card>
         ))}
@@ -41,9 +41,9 @@ export function SeverityList({ onSeverityClick, className }: SeverityListProps) 
 
   if (error) {
     return (
-      <Card className={cn('incidents-border-destructive', className)}>
-        <CardContent className="incidents-p-4">
-          <p className="incidents-text-destructive incidents-text-sm">
+      <Card className={cn('incidents:border-destructive', className)}>
+        <CardContent className="incidents:p-4">
+          <p className="incidents:text-destructive incidents:text-sm">
             Failed to load severities: {(error as Error).message}
           </p>
         </CardContent>
@@ -54,8 +54,8 @@ export function SeverityList({ onSeverityClick, className }: SeverityListProps) 
   if (sortedSeverities.length === 0) {
     return (
       <Card className={className}>
-        <CardContent className="incidents-p-6 incidents-text-center">
-          <p className="incidents-text-muted-foreground incidents-text-sm">
+        <CardContent className="incidents:p-6 incidents:text-center">
+          <p className="incidents:text-muted-foreground incidents:text-sm">
             No severity levels configured
           </p>
         </CardContent>
@@ -64,27 +64,27 @@ export function SeverityList({ onSeverityClick, className }: SeverityListProps) 
   }
 
   return (
-    <div className={cn('incidents-space-y-2', className)}>
+    <div className={cn('incidents:space-y-2', className)}>
       {sortedSeverities.map((severity) => (
         <Card
           key={severity.metadata.name}
           className={cn(
-            'incidents-transition-colors',
-            onSeverityClick && 'hover:incidents-bg-accent incidents-cursor-pointer'
+            'incidents:transition-colors',
+            onSeverityClick && 'incidents:hover:bg-accent incidents:cursor-pointer'
           )}
           onClick={() => onSeverityClick?.(severity.metadata.name)}
         >
-          <CardContent className="incidents-p-4">
-            <div className="incidents-flex incidents-items-center incidents-justify-between">
-              <div className="incidents-flex incidents-items-center incidents-gap-3">
+          <CardContent className="incidents:p-4">
+            <div className="incidents:flex incidents:items-center incidents:justify-between">
+              <div className="incidents:flex incidents:items-center incidents:gap-3">
                 <SeverityBadge severity={severity} />
                 {severity.spec.description && (
-                  <span className="incidents-text-sm incidents-text-muted-foreground">
+                  <span className="incidents:text-sm incidents:text-muted-foreground">
                     {severity.spec.description}
                   </span>
                 )}
               </div>
-              <span className="incidents-text-xs incidents-text-muted-foreground">
+              <span className="incidents:text-xs incidents:text-muted-foreground">
                 Order: {severity.spec.order ?? 0}
               </span>
             </div>

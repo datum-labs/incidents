@@ -53,32 +53,32 @@ export function TaskForm({ incidentName, onCreated, className }: TaskFormProps) 
 
   return (
     <Card className={className}>
-      <CardContent className="incidents-p-4">
-        <form onSubmit={handleSubmit} className="incidents-space-y-3">
-          <div className="incidents-flex incidents-gap-2">
+      <CardContent className="incidents:p-4">
+        <form onSubmit={handleSubmit} className="incidents:space-y-3">
+          <div className="incidents:flex incidents:gap-2">
             <Input
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Add a new task..."
-              className="incidents-flex-1"
+              className="incidents:flex-1"
             />
             <Input
               value={assignee}
               onChange={(e) => setAssignee(e.target.value)}
               placeholder="Assignee (optional)"
-              className="incidents-w-[200px]"
+              className="incidents:w-[200px]"
             />
             <Button
               type="submit"
               disabled={!text.trim() || createTask.isPending}
               size="icon"
             >
-              <Plus className="incidents-h-4 incidents-w-4" />
+              <Plus className="incidents:h-4 incidents:w-4" />
             </Button>
           </div>
 
           {createTask.isError && (
-            <p className="incidents-text-sm incidents-text-destructive">
+            <p className="incidents:text-sm incidents:text-destructive">
               Failed to add task: {(createTask.error as Error).message}
             </p>
           )}

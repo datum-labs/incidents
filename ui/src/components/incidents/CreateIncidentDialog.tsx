@@ -67,12 +67,12 @@ export function CreateIncidentDialog({
       <DialogTrigger asChild>
         {trigger || (
           <Button>
-            <Plus className="incidents-h-4 incidents-w-4 incidents-mr-2" />
+            <Plus className="incidents:h-4 incidents:w-4 incidents:mr-2" />
             Create Incident
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="incidents-max-w-lg">
+      <DialogContent className="incidents:max-w-lg">
         <DialogHeader>
           <DialogTitle>Create New Incident</DialogTitle>
           <DialogDescription>
@@ -85,7 +85,7 @@ export function CreateIncidentDialog({
           isSubmitting={createIncident.isPending}
         />
         {createIncident.isError && (
-          <p className="incidents-text-sm incidents-text-destructive incidents-mt-2">
+          <p className="incidents:text-sm incidents:text-destructive incidents:mt-2">
             Failed to create incident: {(createIncident.error as Error).message}
           </p>
         )}

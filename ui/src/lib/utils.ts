@@ -1,11 +1,18 @@
 import { type ClassValue, clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+const mergeUnprefixed = extendTailwindMerge({
+  experimentalParseClassName: ({ className, parseClassName }) => ({
+    ...parseClassName(className),
+    isExternal: className.startsWith('incidents:'),
+  }),
+});
 
 /**
  * Utility function to merge Tailwind CSS classes with clsx.
  */
 export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
+  return mergeUnprefixed(clsx(inputs));
 }
 
 /**

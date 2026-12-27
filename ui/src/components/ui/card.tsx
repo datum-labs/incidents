@@ -8,7 +8,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      'incidents-rounded-lg incidents-border incidents-bg-card incidents-text-card-foreground incidents-shadow-sm',
+      'incidents:rounded-lg incidents:border incidents:bg-card incidents:text-card-foreground incidents:shadow-xs',
       className
     )}
     {...props}
@@ -22,7 +22,7 @@ const CardHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('incidents-flex incidents-flex-col incidents-space-y-1.5 incidents-p-6', className)}
+    className={cn('incidents:flex incidents:flex-col incidents:space-y-1.5 incidents:p-6', className)}
     {...props}
   />
 ));
@@ -35,7 +35,7 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      'incidents-text-2xl incidents-font-semibold incidents-leading-none incidents-tracking-tight',
+      'incidents:text-2xl incidents:font-semibold incidents:leading-none incidents:tracking-tight',
       className
     )}
     {...props}
@@ -49,7 +49,7 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('incidents-text-sm incidents-text-muted-foreground', className)}
+    className={cn('incidents:text-sm incidents:text-muted-foreground', className)}
     {...props}
   />
 ));
@@ -59,7 +59,7 @@ const CardContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn('incidents-p-6 incidents-pt-0', className)} {...props} />
+  <div ref={ref} className={cn('incidents:p-6 incidents:pt-0', className)} {...props} />
 ));
 CardContent.displayName = 'CardContent';
 
@@ -69,7 +69,7 @@ const CardFooter = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('incidents-flex incidents-items-center incidents-p-6 incidents-pt-0', className)}
+    className={cn('incidents:flex incidents:items-center incidents:p-6 incidents:pt-0', className)}
     {...props}
   />
 ));

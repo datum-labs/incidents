@@ -36,74 +36,74 @@ export function IncidentCard({
   return (
     <Card
       className={cn(
-        'incidents-transition-all incidents-cursor-pointer hover:incidents-shadow-md',
-        selected && 'incidents-ring-2 incidents-ring-primary',
-        isActive && 'incidents-border-l-4 incidents-border-l-status-active',
-        !isActive && 'incidents-border-l-4 incidents-border-l-status-resolved',
+        'incidents:transition-all incidents:cursor-pointer incidents:hover:shadow-md',
+        selected && 'incidents:ring-2 incidents:ring-primary',
+        isActive && 'incidents:border-l-4 incidents:border-l-status-active',
+        !isActive && 'incidents:border-l-4 incidents:border-l-status-resolved',
         className
       )}
       onClick={onClick}
     >
-      <CardHeader className="incidents-pb-2">
-        <div className="incidents-flex incidents-items-start incidents-justify-between incidents-gap-2">
-          <CardTitle className="incidents-text-base incidents-font-medium incidents-line-clamp-2">
+      <CardHeader className="incidents:pb-2">
+        <div className="incidents:flex incidents:items-start incidents:justify-between incidents:gap-2">
+          <CardTitle className="incidents:text-base incidents:font-medium incidents:line-clamp-2">
             {incident.spec.title}
           </CardTitle>
-          <div className="incidents-flex incidents-items-center incidents-gap-1.5 incidents-shrink-0">
+          <div className="incidents:flex incidents:items-center incidents:gap-1.5 incidents:shrink-0">
             {isDrill && (
-              <Badge variant="drill" className="incidents-text-xs">
+              <Badge variant="drill" className="incidents:text-xs">
                 Drill
               </Badge>
             )}
-            <Badge variant={isActive ? 'active' : 'resolved'} className="incidents-text-xs">
+            <Badge variant={isActive ? 'active' : 'resolved'} className="incidents:text-xs">
               {phase}
             </Badge>
           </div>
         </div>
       </CardHeader>
-      <CardContent className="incidents-pt-0">
-        <div className="incidents-flex incidents-flex-wrap incidents-items-center incidents-gap-3 incidents-text-sm incidents-text-muted-foreground">
+      <CardContent className="incidents:pt-0">
+        <div className="incidents:flex incidents:flex-wrap incidents:items-center incidents:gap-3 incidents:text-sm incidents:text-muted-foreground">
           {severity && (
-            <div className="incidents-flex incidents-items-center incidents-gap-1.5">
-              <AlertCircle className="incidents-h-3.5 incidents-w-3.5" />
-              <SeverityBadge severity={severity} className="incidents-text-xs" />
+            <div className="incidents:flex incidents:items-center incidents:gap-1.5">
+              <AlertCircle className="incidents:h-3.5 incidents:w-3.5" />
+              <SeverityBadge severity={severity} className="incidents:text-xs" />
             </div>
           )}
 
           {incident.status?.createdTime && (
-            <div className="incidents-flex incidents-items-center incidents-gap-1.5">
-              <Clock className="incidents-h-3.5 incidents-w-3.5" />
+            <div className="incidents:flex incidents:items-center incidents:gap-1.5">
+              <Clock className="incidents:h-3.5 incidents:w-3.5" />
               <span>{formatRelativeTime(incident.status.createdTime)}</span>
             </div>
           )}
 
           {incident.spec.roles && incident.spec.roles.length > 0 && (
-            <div className="incidents-flex incidents-items-center incidents-gap-1.5">
-              <Users className="incidents-h-3.5 incidents-w-3.5" />
+            <div className="incidents:flex incidents:items-center incidents:gap-1.5">
+              <Users className="incidents:h-3.5 incidents:w-3.5" />
               <span>{incident.spec.roles.length} assigned</span>
             </div>
           )}
         </div>
 
         {incident.spec.summary && (
-          <p className="incidents-mt-2 incidents-text-sm incidents-text-muted-foreground incidents-line-clamp-2">
+          <p className="incidents:mt-2 incidents:text-sm incidents:text-muted-foreground incidents:line-clamp-2">
             {incident.spec.summary}
           </p>
         )}
 
         {incident.spec.labels && incident.spec.labels.length > 0 && (
-          <div className="incidents-flex incidents-flex-wrap incidents-gap-1 incidents-mt-2">
+          <div className="incidents:flex incidents:flex-wrap incidents:gap-1 incidents:mt-2">
             {incident.spec.labels.slice(0, 3).map((label) => (
               <Badge
                 key={`${label.key}:${label.value}`}
                 variant="outline"
-                className="incidents-text-xs"
+                className="incidents:text-xs"
               >
                 {label.key}: {label.value}
               </Badge>
             ))}
             {incident.spec.labels.length > 3 && (
-              <Badge variant="outline" className="incidents-text-xs">
+              <Badge variant="outline" className="incidents:text-xs">
                 +{incident.spec.labels.length - 3} more
               </Badge>
             )}

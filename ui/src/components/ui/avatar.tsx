@@ -9,7 +9,7 @@ const Avatar = React.forwardRef<
   <AvatarPrimitive.Root
     ref={ref}
     className={cn(
-      'incidents-relative incidents-flex incidents-h-10 incidents-w-10 incidents-shrink-0 incidents-overflow-hidden incidents-rounded-full',
+      'incidents:relative incidents:flex incidents:h-10 incidents:w-10 incidents:shrink-0 incidents:overflow-hidden incidents:rounded-full',
       className
     )}
     {...props}
@@ -23,7 +23,7 @@ const AvatarImage = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AvatarPrimitive.Image
     ref={ref}
-    className={cn('incidents-aspect-square incidents-h-full incidents-w-full', className)}
+    className={cn('incidents:aspect-square incidents:h-full incidents:w-full', className)}
     {...props}
   />
 ));
@@ -36,7 +36,7 @@ const AvatarFallback = React.forwardRef<
   <AvatarPrimitive.Fallback
     ref={ref}
     className={cn(
-      'incidents-flex incidents-h-full incidents-w-full incidents-items-center incidents-justify-center incidents-rounded-full incidents-bg-muted',
+      'incidents:flex incidents:h-full incidents:w-full incidents:items-center incidents:justify-center incidents:rounded-full incidents:bg-muted',
       className
     )}
     {...props}

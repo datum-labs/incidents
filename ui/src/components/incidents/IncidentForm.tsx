@@ -82,9 +82,9 @@ export function IncidentForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="incidents-space-y-4">
+    <form onSubmit={handleSubmit} className="incidents:space-y-4">
       {/* Title */}
-      <div className="incidents-space-y-2">
+      <div className="incidents:[&>*+*]:mt-2">
         <Label htmlFor="title">Title *</Label>
         <Input
           id="title"
@@ -96,7 +96,7 @@ export function IncidentForm({
       </div>
 
       {/* Name (resource name) */}
-      <div className="incidents-space-y-2">
+      <div className="incidents:[&>*+*]:mt-2">
         <Label htmlFor="name">Resource Name *</Label>
         <Input
           id="name"
@@ -106,13 +106,13 @@ export function IncidentForm({
           disabled={isEditing}
           required
         />
-        <p className="incidents-text-xs incidents-text-muted-foreground">
+        <p className="incidents:text-xs incidents:text-muted-foreground">
           Kubernetes resource name (auto-generated from title)
         </p>
       </div>
 
       {/* Severity */}
-      <div className="incidents-space-y-2">
+      <div className="incidents:[&>*+*]:mt-2">
         <Label htmlFor="severity">Severity</Label>
         <SeveritySelect
           value={severityRef}
@@ -122,7 +122,7 @@ export function IncidentForm({
       </div>
 
       {/* Summary */}
-      <div className="incidents-space-y-2">
+      <div className="incidents:[&>*+*]:mt-2">
         <Label htmlFor="summary">Summary</Label>
         <Textarea
           id="summary"
@@ -134,49 +134,49 @@ export function IncidentForm({
       </div>
 
       {/* Is Drill */}
-      <div className="incidents-flex incidents-items-center incidents-space-x-2">
+      <div className="incidents:flex incidents:items-center incidents:space-x-2">
         <Checkbox
           id="isDrill"
           checked={isDrill}
           onCheckedChange={(checked) => setIsDrill(checked === true)}
         />
-        <Label htmlFor="isDrill" className="incidents-font-normal">
+        <Label htmlFor="isDrill" className="incidents:font-normal">
           This is a drill/practice incident
         </Label>
       </div>
 
       {/* Labels */}
-      <div className="incidents-space-y-2">
+      <div className="incidents:[&>*+*]:mt-2">
         <Label>Labels</Label>
-        <div className="incidents-space-y-2">
+        <div className="incidents:space-y-2">
           {labels.map((label, index) => (
-            <div key={index} className="incidents-flex incidents-items-center incidents-gap-2">
-              <Input value={label.key} disabled className="incidents-flex-1" />
-              <span className="incidents-text-muted-foreground">:</span>
-              <Input value={label.value} disabled className="incidents-flex-1" />
+            <div key={index} className="incidents:flex incidents:items-center incidents:gap-2">
+              <Input value={label.key} disabled className="incidents:flex-1" />
+              <span className="incidents:text-muted-foreground">:</span>
+              <Input value={label.value} disabled className="incidents:flex-1" />
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
                 onClick={() => removeLabel(index)}
               >
-                <X className="incidents-h-4 incidents-w-4" />
+                <X className="incidents:h-4 incidents:w-4" />
               </Button>
             </div>
           ))}
-          <div className="incidents-flex incidents-items-center incidents-gap-2">
+          <div className="incidents:flex incidents:items-center incidents:gap-2">
             <Input
               value={newLabelKey}
               onChange={(e) => setNewLabelKey(e.target.value)}
               placeholder="Key"
-              className="incidents-flex-1"
+              className="incidents:flex-1"
             />
-            <span className="incidents-text-muted-foreground">:</span>
+            <span className="incidents:text-muted-foreground">:</span>
             <Input
               value={newLabelValue}
               onChange={(e) => setNewLabelValue(e.target.value)}
               placeholder="Value"
-              className="incidents-flex-1"
+              className="incidents:flex-1"
             />
             <Button
               type="button"
@@ -185,14 +185,14 @@ export function IncidentForm({
               onClick={addLabel}
               disabled={!newLabelKey || !newLabelValue}
             >
-              <Plus className="incidents-h-4 incidents-w-4" />
+              <Plus className="incidents:h-4 incidents:w-4" />
             </Button>
           </div>
         </div>
       </div>
 
       {/* Actions */}
-      <div className="incidents-flex incidents-justify-end incidents-gap-2 incidents-pt-4">
+      <div className="incidents:flex incidents:justify-end incidents:gap-2 incidents:pt-4">
         {onCancel && (
           <Button type="button" variant="outline" onClick={onCancel}>
             Cancel

@@ -1,6 +1,87 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss' prefix(incidents) source('..');
+
+@custom-variant dark (&:is(.dark *));
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= --theme(--breakpoint-sm)) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@theme inline {
+  --font-sans:
+    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+
+  --color-border: hsl(var(--incidents-border));
+  --color-input: hsl(var(--incidents-input));
+  --color-ring: hsl(var(--incidents-ring));
+  --color-background: hsl(var(--incidents-background));
+  --color-foreground: hsl(var(--incidents-foreground));
+
+  --color-primary: hsl(var(--incidents-primary));
+  --color-primary-foreground: hsl(var(--incidents-primary-foreground));
+
+  --color-secondary: hsl(var(--incidents-secondary));
+  --color-secondary-foreground: hsl(var(--incidents-secondary-foreground));
+
+  --color-destructive: hsl(var(--incidents-destructive));
+  --color-destructive-foreground: hsl(var(--incidents-destructive-foreground));
+
+  --color-muted: hsl(var(--incidents-muted));
+  --color-muted-foreground: hsl(var(--incidents-muted-foreground));
+
+  --color-accent: hsl(var(--incidents-accent));
+  --color-accent-foreground: hsl(var(--incidents-accent-foreground));
+
+  --color-popover: hsl(var(--incidents-popover));
+  --color-popover-foreground: hsl(var(--incidents-popover-foreground));
+
+  --color-card: hsl(var(--incidents-card));
+  --color-card-foreground: hsl(var(--incidents-card-foreground));
+
+  --color-severity-critical: hsl(var(--incidents-severity-critical));
+  --color-severity-high: hsl(var(--incidents-severity-high));
+  --color-severity-medium: hsl(var(--incidents-severity-medium));
+  --color-severity-low: hsl(var(--incidents-severity-low));
+
+  --color-status-active: hsl(var(--incidents-status-active));
+  --color-status-resolved: hsl(var(--incidents-status-resolved));
+  --color-status-drill: hsl(var(--incidents-status-drill));
+
+  --color-task-todo: hsl(var(--incidents-task-todo));
+  --color-task-progress: hsl(var(--incidents-task-progress));
+  --color-task-done: hsl(var(--incidents-task-done));
+
+  --radius-lg: var(--incidents-radius);
+  --radius-md: calc(var(--incidents-radius) - 2px);
+  --radius-sm: calc(var(--incidents-radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
 
 @layer base {
   :root {
@@ -65,9 +146,16 @@
 
 @layer base {
   * {
-    @apply incidents-border-border;
+    @apply incidents:border-border;
   }
   body {
-    @apply incidents-bg-background incidents-text-foreground;
+    @apply incidents:bg-background incidents:text-foreground;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  ::file-selector-button {
+    padding: 1px 6px;
   }
 }
